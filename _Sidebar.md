@@ -1,0 +1,2 @@
+1. [How to download the list of bulk purchase shops from OpenStreetMap](https://github.com/vivreanantes/cartovrac/wiki#how-to-download-the-list-of-bulk-purchase-shops-from-openstreetmap)
+1. [Automate content refresh](https://github.com/vivreanantes/cartovrac/wiki#automate-content-refresh)
