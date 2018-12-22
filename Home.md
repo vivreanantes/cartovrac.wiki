@@ -1,19 +1,29 @@
-**Vrac à Nantes** is an open-source project that aims to ease people to buy products without packaging and therefore reduce the amount of generated wastes.
+## How to download the list of bulk purchase shops from OpenStreetMap
 
-This project is focused on a particular part of France but can be used anywhere just changing the coordinates of the bounding box we want to display.
+In order to download the list of bulk purchase shops from OpenStreetMap, we use the [Overpass API](https://www.overpass-api.de/). Overpass API allows to extract data from OSM using custom filters.
 
-The result of this project is visible on [http://vracanantes.fr](http://vracanantes.fr)
+Here is a complete documentation about Overpass API: [https://wiki.openstreetmap.org/wiki/Overpass_API](https://wiki.openstreetmap.org/wiki/Overpass_API)
 
-# Data source
-Almost no data is hosted by this project. The shops are registered on the Open Data map [OpenStreetMap](http://openstreetmap.org) and identified with the tag `bulk_purchase`. This tag describes if the shop is selling product without packaging. See [https://wiki.openstreetmap.org/wiki/Key:bulk_purchase](https://wiki.openstreetmap.org/wiki/Key:bulk_purchase) for details.
+### Filter on bulk purchase
 
-To get data from [OpenStreetMap](http://openstreetmap.org) , we use the [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) to search shops in a particular area applying some filters. You can see an example in our repository with the [getContent.html](https://github.com/vivreanantes/vracanantes/blob/master/getContent.html) that performs an [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) to get shops that have the value `yes` or `only` for the `bulk_purchase` tag. Some additional shops are also identified by their [OpenStreetMap](http://openstreetmap.org) identifier to complete the list and a blacklist is also possible to remove some shops that we don't want to be displayed on the map.
+For CartoVrac we applied a filter on the [`bulk_purchase`tag](https://wiki.openstreetmap.org/wiki/Key:bulk_purchase) to collect all shops that have either `only` or `yes` for this tag. 
 
-# Displaying shops on the map
-To display the map this project uses the [Leaflet](http://leafletjs.com/) javascript library with some plugins. 
+Shops that have `only` as `bulk_purchase` value are shops that sell all their products without packaging. It's a shop dedicated to bulk purchase such as the well known [day by day shops](http://daybyday-shop.com).
 
-As many points could be in the same area, the project uses the MasterCluster plugin that allows to group some markers inside a cluster and easily zoom on a certain cluster. The library is available on the MasterCluster github here: [https://github.com/Leaflet/Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster)
+Shops that have `yes`as `bulk_purchase` value are shops that sell part of their products without packaging. It could be a small convenience or an organic supermarket that offer an area of products available without packaging. 
 
-To filter quickly the shop type, the project uses the plugin SubGroup. The source of the plugin is available here: https://github.com/ghybs/Leaflet.FeatureGroup.SubGroup
+For more information about the `bulk_purchase` tag, check the OSM wiki: [https://wiki.openstreetmap.org/wiki/Key:bulk_purchase](https://wiki.openstreetmap.org/wiki/Key:bulk_purchase)
 
-We created also our own plugin to display shops with a nice marker and popup using the [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) returned JSON. Don't hesitate to reuse this plugin. You can find the plugin source here: [https://github.com/vivreanantes/vracanantes/tree/master/lib/shopmarker](https://github.com/vivreanantes/vracanantes/tree/master/lib/shopmarker) and an example of implementation here: [https://github.com/vivreanantes/vracanantes/blob/master/vracanantes.js](https://github.com/vivreanantes/vracanantes/blob/master/vracanantes.js)
+### Filter by area
+
+For CartoVrac, we also applied an area filter to limit results to France. We use the France country ISO3166, such as `(area["ISO3166-1"="FR"];)->.fr`. You can replace `FR` with your own country code to get results in your area.
+
+For more information about how to apply an area to your requests, see: [https://wiki.openstreetmap.org/wiki/Overpass_API/Language_Guide#Area_clauses_.28.22area_filters.22.29](https://wiki.openstreetmap.org/wiki/Overpass_API/Language_Guide#Area_clauses_.28.22area_filters.22.29)
+
+### Examples
+
+Here are two examples of requests that allow you to get bulk purchase shops from OpenStreetMap:
+- getting bulk purchase only shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"=\"only\"\]\(area.fr\);way\[\"bulk_purchase\"=\"only\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22=%22only%22](area.fr);way[%22bulk_purchase%22=%22only%22](area.fr););out%20center;)
+
+- getting all bulk purchase shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"=\"only|yes\"\]\(area.fr\);way\[\"bulk_purchase\"=\"only|yes\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22=%22only|yes%22](area.fr);way[%22bulk_purchase%22=%22only|yes%22](area.fr););out%20center;)
+
