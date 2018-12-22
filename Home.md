@@ -27,3 +27,19 @@ Here are two examples of requests that allow you to get bulk purchase shops from
 
 - getting all bulk purchase shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"=\"only|yes\"\]\(area.fr\);way\[\"bulk_purchase\"=\"only|yes\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22=%22only|yes%22](area.fr);way[%22bulk_purchase%22=%22only|yes%22](area.fr););out%20center;)
 
+## Automate content refresh
+
+To get the list of shops from OpenStreetMap you can perform the Overpass API request as described in 
+[How to download the list of bulk purchase shops from OpenStreetMap](https://github.com/vivreanantes/cartovrac/wiki/Home/#How-to-download-the-list-of-bulk-purchase-shops-from-OpenStreetMap).
+
+You can perform this request every time the user will try to access to your map. This will work but it will make a lot of requests to the Overpass API. As your data won't change every minute, refreshing the map from Overpass API at every use is not really useful. Therefore, you can cache it into a JSON file on your server. This will limit the number of useless requests. As requests have an energy cost, it's always good to limit them when not needed. :)
+
+For CartoVrac, we cache all the data in a JSON file. This file is updated only once a day using a [CRON](https://en.wikipedia.org/wiki/Cron). You can give a bash script file to your CRON and ask him to launch it at a given frequency.
+
+Here is an example of script that can download all the shops that are dedicated to bulk purchase in France. The JSON output returned by Overpass API is stored into a `cache_data.json` file:
+
+```bash
+#!/bin/bash
+wget -o logGetContent.txt -O cache_data.json 'https://www.overpass-api.de/api/interpreter?data=[out:json];(area["ISO3166-1"="FR"];)->.fr;((node["bulk_purchase"="only"](area.fr);way["bulk_purchase"="only"](area.fr);););out center;'
+
+```
