@@ -1,6 +1,6 @@
 ## How to download the list of bulk purchase shops from OpenStreetMap
 
-In order to download the list of bulk purchase shops from OpenStreetMap, we use the [Overpass API](https://www.overpass-api.de/). Overpass API allows to extract data from OSM using custom filters.
+In order to download the list of bulk purchase shops from OpenStreetMap, we use the  fix: correct wrong Overpass API parameters (fixes #13) [Overpass API](https://www.overpass-api.de/). Overpass API allows to extract data from OSM using custom filters.
 
 Here is a complete documentation about Overpass API: [https://wiki.openstreetmap.org/wiki/Overpass_API](https://wiki.openstreetmap.org/wiki/Overpass_API)
 
@@ -25,7 +25,7 @@ For more information about how to apply an area to your requests, see: [https://
 Here are two examples of requests that allow you to get bulk purchase shops from OpenStreetMap:
 - getting bulk purchase only shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"=\"only\"\]\(area.fr\);way\[\"bulk_purchase\"=\"only\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22=%22only%22](area.fr);way[%22bulk_purchase%22=%22only%22](area.fr););out%20center;)
 
-- getting all bulk purchase shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"=\"only|yes\"\]\(area.fr\);way\[\"bulk_purchase\"~\"only|yes\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22~%22only|yes%22](area.fr);way[%22bulk_purchase%22=%22only|yes%22](area.fr););out%20center;)
+- getting all bulk purchase shops: [https://www.overpass-api.de/api/interpreter?data=\[out:json\];\(area\[\"ISO3166-1\"=\"FR\"\];\)->.fr;\(node\[\"bulk_purchase\"~\"only|yes\"\]\(area.fr\);way\[\"bulk_purchase\"~\"only|yes\"\]\(area.fr\);\);out center;](https://www.overpass-api.de/api/interpreter?data=[out:json];(area[%22ISO3166-1%22=%22FR%22];)-%3E.fr;(node[%22bulk_purchase%22~%22only|yes%22](area.fr);way[%22bulk_purchase%22~%22only|yes%22](area.fr););out%20center;)
 
 ## Automate content refresh
 
